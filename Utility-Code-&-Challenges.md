@@ -101,7 +101,7 @@ cache.get_or_default(0, lambda: heavy_function())
 
 # Challenges
 
-## smash.gg limitations
+## smash.gg API limitations
 
 Some information is simply not exposed on smash.gg's API, such as [the name of the character a player selected](https://github.com/smashgg/developer-portal/issues/102). Things like character selections are returned only as IDs. Stage choice and bans aren't present either.
 I actually had to end up scraping data from the smash.gg character select screen in order to deduce which ID was which character. The resulting lookup table can be found in [`lookup.py`](https://github.com/branden-akana/octogon-panel/blob/master/src/octogon/lookup.py).
