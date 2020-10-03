@@ -1,4 +1,6 @@
-Many small interfaces were made to ease the coding of this project.
+# Utility Code
+
+Many small utility classes and functions were made to ease the coding of this project.
 
 ## `data.JsonData`
 
@@ -20,7 +22,7 @@ Not much shorter but way faster to type and easier to look at. This behavior has
 
 (based on the `pyhtml` module)
 
-This class was made to make it easier for me to build HTML tags. This implementation is close to `pyhtml`, but adds the ability to add child elements to an existing one.
+This class was made to make it easier for me to build HTML tags. I used `pyhtml` at first, but the lack of the ability to append children to an element resulted in some awkward coding. This implementation is close to `pyhtml`, but adds the ability to add child elements to an existing one.
 In addition, you can assign the element IDs and classes in CSS selector notation, for example:
 
 ```python
@@ -96,3 +98,10 @@ cache.get_or_default(0, lambda: heavy_function())
 cache.get_or_default(0, lambda: heavy_function())
 cache.get_or_default(0, lambda: heavy_function())
 ```
+
+# Challenges
+
+## smash.gg limitations
+
+Some information is simply not exposed on smash.gg's API, such as [the name of the character a player selected](https://github.com/smashgg/developer-portal/issues/102). Things like character selections are returned only as IDs. Stage choice and bans aren't present either.
+I actually had to end up scraping data from the smash.gg character select screen in order to deduce which ID was which character. The resulting lookup table can be found in [lookup.py](https://github.com/branden-akana/octogon-panel/blob/master/src/octogon/lookup.py).
